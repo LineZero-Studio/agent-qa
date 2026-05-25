@@ -1,0 +1,27 @@
+{
+  "name": "@agent-qa/mcp",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "pnpm --filter @agent-qa/agent-client build && tsc -p tsconfig.json",
+    "typecheck": "pnpm --filter @agent-qa/agent-client build && tsc -p tsconfig.json --noEmit",
+    "test": "pnpm --filter @agent-qa/agent-client build && vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@agent-qa/agent-client": "workspace:*",
+    "@agent-qa/core": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.13"
+  }
+}

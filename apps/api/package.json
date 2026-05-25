@@ -1,0 +1,31 @@
+{
+  "name": "@agent-qa/api",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "pnpm --filter @agent-qa/core build && tsc -p tsconfig.json",
+    "typecheck": "pnpm --filter @agent-qa/core build && tsc -p tsconfig.json --noEmit",
+    "test": "pnpm --filter @agent-qa/core build && vitest run --passWithNoTests",
+    "dev": "tsx watch src/dev.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate"
+  },
+  "dependencies": {
+    "@agent-qa/core": "workspace:*",
+    "@hono/node-server": "^1.19.7",
+    "@neondatabase/serverless": "^1.0.2",
+    "dotenv": "^17.2.3",
+    "drizzle-orm": "^0.44.7",
+    "hono": "^4.10.6",
+    "nanoid": "^5.1.6",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "drizzle-kit": "^0.31.7",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.13"
+  }
+}

@@ -1,0 +1,414 @@
+@import '../../../../../human/theme.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f8fafc;
+  color: #0f172a;
+  font: 14px/1.5 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.sidepanel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100vh;
+  min-height: 0;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.sidepanel__header,
+.comments__header,
+.row,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+}
+
+.sidepanel__header,
+.comments__header {
+  justify-content: space-between;
+}
+
+.row--end {
+  justify-content: flex-end;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-block-start: 0;
+}
+
+h1 {
+  margin-block-end: 0;
+  font-size: 20px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+h3 {
+  margin: 14px 0 8px;
+  color: #b45309;
+  font-size: 13px;
+}
+
+.panel-card,
+.notice,
+.comments {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.panel-card,
+.notice,
+.version-indicator,
+.share-output {
+  flex: 0 0 auto;
+}
+
+.notice {
+  overflow: auto;
+}
+
+.share-output {
+  display: grid;
+  gap: 8px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 12px;
+  background: #f0fdf4;
+}
+
+.button,
+.comment-delete,
+.menu__item {
+  white-space: nowrap;
+}
+
+.actions .button {
+  width: 100%;
+}
+
+.comments {
+  flex: 1 1 auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 6%);
+  overflow: hidden;
+}
+
+.comments__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.version-indicator {
+  position: sticky;
+  top: 8px;
+  z-index: 2;
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+  padding: 10px;
+  background: #eff6ff;
+  box-shadow: 0 12px 28px rgb(37 99 235 / 14%);
+}
+
+.version-indicator p {
+  margin: 0 0 8px;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.muted {
+  color: #64748b;
+  overflow-wrap: anywhere;
+}
+
+.url-line {
+  margin-block-end: 8px;
+  color: #0f172a;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.status {
+  min-height: 20px;
+  color: #334155;
+}
+
+.button {
+  border: 0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.button--secondary {
+  background: #0f172a;
+}
+
+.button--ghost {
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgb(15 23 42 / 36%);
+}
+
+.dialog-content,
+.menu {
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 20px 50px rgb(15 23 42 / 18%);
+}
+
+.dialog-content {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  gap: 12px;
+  width: min(420px, calc(100vw - 24px));
+  padding: 18px;
+  transform: translate(-50%, -50%);
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 650;
+}
+
+.field input {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+
+.field textarea {
+  min-height: 120px;
+  resize: vertical;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 10px;
+}
+
+.share-output input {
+  width: 100%;
+  color: #334155;
+}
+
+.share-output code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #166534;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.warning {
+  color: #b45309;
+}
+
+.menu {
+  min-width: 180px;
+  padding: 6px;
+}
+
+.menu__label,
+.menu__item {
+  padding: 8px;
+}
+
+.menu__label {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.menu__item {
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.menu__item:hover {
+  background: #eff6ff;
+}
+
+.comments ol {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.comments__toolbar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 0 4px;
+}
+
+.page-notes {
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 12px !important;
+}
+
+.page-note-row {
+  display: grid;
+  gap: 8px;
+}
+
+.page-note-card {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  border: 1px solid #dbeafe;
+  border-radius: 10px;
+  padding: 10px;
+  background: #f8fafc;
+  color: inherit;
+  text-align: left;
+}
+
+.page-note-card--selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.page-note-card strong {
+  color: #1d4ed8;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.page-note-card p {
+  margin: 0;
+}
+
+.page-note-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+
+.comment-row-shell {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.comment-row {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px;
+  background: #ffffff;
+  color: inherit;
+  text-align: left;
+}
+
+.comment-row--selected {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.comment-row span {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.comment-row p {
+  margin: 0;
+}
+
+.comment-delete {
+  border: 1px solid #fecaca;
+  border-radius: 10px;
+  padding: 0 8px;
+  background: #fff1f2;
+  color: #b91c1c;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.needs-attention {
+  display: grid;
+  gap: 8px;
+}
+
+.unmatched-comment {
+  display: grid;
+  gap: 4px;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  padding: 8px;
+  background: #fff7ed;
+}
+
+.unmatched-comment p {
+  margin: 4px 0;
+}
+
+.unmatched-comment small {
+  color: #9a3412;
+}

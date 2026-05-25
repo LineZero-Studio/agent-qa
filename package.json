@@ -1,0 +1,27 @@
+{
+  "name": "agent-qa",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.1.1",
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "dev:api": "pnpm --filter @agent-qa/api dev",
+    "dev:extension": "pnpm --filter @agent-qa/extension dev",
+    "dev:playground": "pnpm --filter @agent-qa/playground dev",
+    "db:generate": "pnpm --filter @agent-qa/api db:generate",
+    "db:migrate": "pnpm --filter @agent-qa/api db:migrate"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.13"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

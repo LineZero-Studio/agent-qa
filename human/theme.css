@@ -1,0 +1,23 @@
+:root {
+  --qa-overlay-z-index: 2147483000;
+  --qa-pin-size: 24px;
+  --qa-pin-hitbox-size: 40px;
+  --qa-pin-bg: #2563eb;
+  --qa-pin-fg: #ffffff;
+  --qa-pin-border: #ffffff;
+  --qa-pin-shadow: 0 6px 18px rgb(15 23 42 / 24%);
+  --qa-highlight-outline: #3b82f6;
+  --qa-highlight-fill: rgb(59 130 246 / 14%);
+  --qa-highlight-label-bg: #1d4ed8;
+  --qa-highlight-label-fg: #ffffff;
+  --qa-card-bg: #ffffff;
+  --qa-card-fg: #111827;
+  --qa-card-border: #d1d5db;
+  --qa-card-shadow: 0 16px 40px rgb(15 23 42 / 18%);
+  --qa-card-min-width: 280px;
+  --qa-card-max-width: min(480px, 90vw);
+  --qa-card-min-height: 140px;
+  --qa-card-max-height: min(360px, 60vh);
+  --qa-motion-bubble-open: 140ms;
+  --qa-motion-focus-pulse: 650ms;
+}

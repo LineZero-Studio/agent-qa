@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agent QA Playground</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Agent QA Playground</p>
+        <h1>Checkout Experience</h1>
+      </div>
+      <nav>
+        <a href="./index.html">Exact URL</a>
+        <a href="./index.html?variant=fallback">Fallback Query</a>
+        <a href="./alternate.html">Navigation Link</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="summary">
+        <div>
+          <h2>Review Surface</h2>
+          <p>
+            This page has stable elements, mutable elements, navigation, and a form so you can exercise the full Agent QA extension flow.
+          </p>
+        </div>
+        <div class="state-panel">
+          <strong>DOM state</strong>
+          <span id="dom-state">Stable</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card" data-qa="hero-card">
+          <h2 id="hero-title">Launch checkout faster</h2>
+          <p>Pin this title to verify basic anchored-note capture and matching.</p>
+          <button id="hero-cta" data-testid="hero-cta">Start checkout</button>
+        </article>
+
+        <article class="card" data-qa="duplicate-card">
+          <h2>Duplicate Guard</h2>
+          <p>Pin the button below, then try pinning it again. The side panel should reject the duplicate.</p>
+          <button id="duplicate-target" aria-label="Duplicate guard target">Duplicate target</button>
+        </article>
+
+        <article class="card" data-qa="movable-card">
+          <h2>Pin Movement</h2>
+          <p>Pin this box, then drag its pin to a different corner.</p>
+          <button id="move-target" name="move-target">Moveable pin target</button>
+        </article>
+
+        <article class="card" data-qa="stale-card">
+          <h2>Stale/Re-anchor</h2>
+          <p>Create a pinned note on the stale target. Then remove it, reload the collection, and re-anchor to the replacement target.</p>
+          <div id="stale-slot"></div>
+          <div class="controls">
+            <button id="remove-target" type="button">Remove target</button>
+            <button id="restore-target" type="button">Restore target</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="form-band">
+        <form action="./submitted.html" method="get">
+          <label>
+            Email
+            <input id="email-input" name="email" type="email" placeholder="reviewer@example.com" />
+          </label>
+          <button id="submit-target" type="submit">Submit form</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="./playground.js"></script>
+  </body>
+</html>

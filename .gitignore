@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+test-results/
+.turbo/
+.vite/
+.output/
+
+# Extension/browser output
+apps/extension/.output/
+apps/extension/.wxt/
+
+# API/deployment output
+apps/api/.vercel/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+.agent-qa/
+
+# Logs and caches
+*.log
+.DS_Store
+Thumbs.db

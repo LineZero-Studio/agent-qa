@@ -1,0 +1,12 @@
+{
+  "name": "@agent-qa/playground",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node --check server.mjs",
+    "typecheck": "node --check server.mjs",
+    "test": "node --check server.mjs"
+  }
+}

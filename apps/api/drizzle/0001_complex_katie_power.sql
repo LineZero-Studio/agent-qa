@@ -1,0 +1,1 @@
+ALTER TABLE "notes" ADD COLUMN "pin_placement_json" jsonb;
