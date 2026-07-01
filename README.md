@@ -53,15 +53,15 @@ pnpm --filter @agent-qa/extension build
 Initialize agent tooling for a shared collection:
 
 ```sh
-pnpm --filter @agent-qa/cli exec agent-qa init --collection aq_xxx --api-url http://localhost:8787
+pnpm --filter @agent-qa/cli agent-qa init --collection aq_xxx --api-url http://localhost:8787
 ```
 
 Useful agent commands:
 
 ```sh
-pnpm --filter @agent-qa/cli exec agent-qa list
-pnpm --filter @agent-qa/cli exec agent-qa for-url "https://example.com/page"
-pnpm --filter @agent-qa/cli exec agent-qa attempted note_id --body "Implemented."
+pnpm --filter @agent-qa/cli agent-qa list
+pnpm --filter @agent-qa/cli agent-qa for-url "https://example.com/page"
+pnpm --filter @agent-qa/cli agent-qa attempted note_id --body "Implemented."
 ```
 
 ## Docs

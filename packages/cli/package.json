@@ -7,6 +7,7 @@
     "agent-qa": "./dist/index.js"
   },
   "scripts": {
+    "agent-qa": "node dist/index.js",
     "build": "pnpm --filter @agent-qa/agent-client build && tsc -p tsconfig.json",
     "typecheck": "pnpm --filter @agent-qa/agent-client build && tsc -p tsconfig.json --noEmit",
     "test": "pnpm --filter @agent-qa/agent-client build && vitest run --passWithNoTests"

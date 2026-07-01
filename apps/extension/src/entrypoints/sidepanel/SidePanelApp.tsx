@@ -792,7 +792,10 @@ export function SidePanelApp() {
                         type="button"
                         onClick={() => setSelectedNoteId(note.id)}
                       >
-                        <strong>Page</strong>
+                        <span className="note-card__meta">
+                          <strong>Page</strong>
+                          <span className={`note-status note-status--${note.status}`}>{getNoteStatusLabel(note)}</span>
+                        </span>
                         <p>{note.body}</p>
                       </button>
                       <div className="page-note-actions">
@@ -816,7 +819,10 @@ export function SidePanelApp() {
                       onClick={() => selectNote(note.id)}
                     >
                       <span>{index + 1}</span>
-                      <p>{note.body || humanCopy.comments.placeholder}</p>
+                      <span className="comment-row__content">
+                        <p>{note.body || humanCopy.comments.placeholder}</p>
+                        <small className={`note-status note-status--${note.status}`}>{getNoteStatusLabel(note)}</small>
+                      </span>
                     </button>
                     <button
                       className="comment-delete"
@@ -834,7 +840,10 @@ export function SidePanelApp() {
                   <h3>{humanCopy.comments.needsAttention}</h3>
                   {unmatchedPinnedNotes.map((note) => (
                     <article className="unmatched-comment" key={note.id}>
-                      <strong>{humanCopy.comments.needsReanchor}</strong>
+                      <span className="note-card__meta">
+                        <strong>{humanCopy.comments.needsReanchor}</strong>
+                        <span className={`note-status note-status--${note.status}`}>{getNoteStatusLabel(note)}</span>
+                      </span>
                       <p>{note.body}</p>
                       <small>{note.anchor.snapshot.tagName?.toLowerCase()} {note.anchor.snapshot.textContent}</small>
                       <button className="button button--ghost" type="button" onClick={() => startReanchor(note.id)}>
@@ -912,6 +921,24 @@ function getPageNotes(draft: DraftCollection | null) {
   if (!draft) return [];
 
   return draft.notes.filter(isPageNote);
+}
+
+function getNoteStatusLabel(note: Note) {
+  switch (note.status) {
+    case 'attempted':
+      return 'Attempted';
+    case 'needs_review':
+      return 'Needs review';
+    case 'verified':
+      return 'Verified';
+    case 'wont_fix':
+      return "Won't fix";
+    case 'stale':
+      return 'Stale';
+    case 'open':
+    default:
+      return 'Open';
+  }
 }
 
 function toCreateNoteRequest(note: Note): CreateNoteRequest {
