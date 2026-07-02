@@ -1,3 +1,11 @@
+import { once } from 'node:events';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { createServer, type Server as HttpServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { afterEach } from 'vitest';
 import { describe, expect, it, vi } from 'vitest';
 import type { AgentQaClient } from '@agent-qa/agent-client';
 import type { AgentUpdate, ChangedFileLink, Note } from '@agent-qa/core';
@@ -33,6 +41,22 @@ const changedFile: ChangedFileLink = {
   path: 'app/pricing/page.tsx',
   createdAt: now,
 };
+let tempDirs: string[] = [];
+let httpServers: HttpServer[] = [];
+
+afterEach(async () => {
+  await Promise.all(tempDirs.map((dir) => rm(dir, { recursive: true, force: true })));
+  await Promise.all(
+    httpServers.map(
+      (server) =>
+        new Promise<void>((resolve) => {
+          server.close(() => resolve());
+        }),
+    ),
+  );
+  tempDirs = [];
+  httpServers = [];
+});
 
 function createClient(): AgentQaClient {
   return {
@@ -48,6 +72,42 @@ function createClient(): AgentQaClient {
     linkChangedFile: vi.fn(async () => changedFile),
     linkChangedFiles: vi.fn(async () => [changedFile]),
   };
+}
+
+async function createTempDir() {
+  const dir = await mkdtemp(join(tmpdir(), 'agent-qa-mcp-'));
+  tempDirs.push(dir);
+  return dir;
+}
+
+async function writeConfig(dir: string, apiUrl: string) {
+  await mkdir(join(dir, '.agent-qa'));
+  await writeFile(
+    join(dir, '.agent-qa', 'config.json'),
+    JSON.stringify({ apiUrl, collectionToken: 'aq_abcdefghijklmnopqrstuvwxyz' }),
+    'utf8',
+  );
+}
+
+async function startApiServer() {
+  const server = createServer((request, response) => {
+    if (request.method === 'GET' && request.url?.includes('/v1/agent/collections/')) {
+      response.writeHead(200, { 'content-type': 'application/json' });
+      response.end(JSON.stringify({ notes: [note] }));
+      return;
+    }
+
+    response.writeHead(404, { 'content-type': 'application/json' });
+    response.end(JSON.stringify({ error: { code: 'not_found', message: 'Not found' } }));
+  });
+
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  httpServers.push(server);
+  const address = server.address();
+  if (!address || typeof address === 'string') throw new Error('Expected TCP test server address');
+
+  return `http://127.0.0.1:${address.port}`;
 }
 
 describe('agent qa mcp tools', () => {
@@ -106,5 +166,33 @@ describe('agent qa mcp tools', () => {
     ).rejects.toMatchObject({
       code: 'invalid_tool_input',
     });
+  });
+
+  it('runs as an MCP stdio server', async () => {
+    const cwd = await createTempDir();
+    await writeConfig(cwd, await startApiServer());
+
+    const mcpClient = new Client({ name: 'agent-qa-mcp-test', version: '0.1.0' });
+    const transport = new StdioClientTransport({
+      command: process.execPath,
+      args: [join(process.cwd(), 'dist/server.js')],
+      cwd,
+      stderr: 'pipe',
+    });
+
+    try {
+      await mcpClient.connect(transport);
+      const tools = await mcpClient.listTools();
+      expect(tools.tools.map((tool) => tool.name)).toContain('list_open_notes');
+
+      const result = await mcpClient.callTool({ name: 'list_open_notes', arguments: {} });
+      const content = result.content as Array<{ type: string; text?: string }>;
+      expect(content[0]).toMatchObject({
+        type: 'text',
+      });
+      expect(JSON.stringify(content)).toContain(note.body);
+    } finally {
+      await mcpClient.close();
+    }
   });
 });

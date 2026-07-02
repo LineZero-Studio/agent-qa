@@ -63,6 +63,22 @@ describe('agent-qa cli', () => {
     expect(stdout.mock.calls[0]?.[0]).toContain('.agent-qa');
   });
 
+  it('uses INIT_CWD as the command directory for package-script execution', async () => {
+    const cwd = await createTempDir();
+    const stdout = vi.fn();
+
+    await expect(
+      runCli(['init', '--collection', token, '--api-url', 'https://api.example.test'], {
+        env: { INIT_CWD: cwd },
+        stdout,
+        stderr: vi.fn(),
+      }),
+    ).resolves.toBe(0);
+
+    await expect(readFile(join(cwd, '.agent-qa', 'config.json'), 'utf8')).resolves.toContain(token);
+    expect(stdout.mock.calls[0]?.[0]).toContain(cwd);
+  });
+
   it('lists open notes through the agent client', async () => {
     const cwd = await createTempDir();
     await writeConfig(cwd);

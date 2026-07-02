@@ -3,10 +3,12 @@
 ## Setup
 
 - API runs with `pnpm dev:api`.
+- Neon-backed `DATABASE_URL` is configured and migrations have run.
 - Playground runs with `pnpm dev:playground` at `http://localhost:5173`.
 - Extension builds with `pnpm --filter @agent-qa/extension build`.
 - Chrome loads `apps/extension/.output/chrome-mv3` as an unpacked extension.
 - Agent config exists at `.agent-qa/config.json` or env vars are set.
+- Local Codex MCP config points at `packages/mcp/dist/server.js`.
 
 ## Capture Flow
 
@@ -15,6 +17,7 @@
 - Save a local draft before sharing.
 - Restore the draft after closing and reopening the side panel.
 - Share the collection and copy the displayed token/link.
+- Use a fresh shared token for each separate QA pass.
 - Load the collection by token and by link.
 
 ## Page Notes

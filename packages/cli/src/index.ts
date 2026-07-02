@@ -40,7 +40,7 @@ export async function runCli(argv: string[] = process.argv.slice(2), options: Cl
 
     switch (args.command) {
       case 'init':
-        await initCommand(args, options.cwd ?? process.cwd(), io);
+        await initCommand(args, getCommandCwd(options), io);
         return 0;
       case 'list': {
         const client = await createClient(options);
@@ -132,10 +132,14 @@ async function initCommand(args: ParsedArgs, cwd: string, io: Required<CliIo>) {
 
 function createClient(options: CliOptions) {
   return createAgentQaClientFromConfig({
-    ...(options.cwd ? { cwd: options.cwd } : {}),
+    cwd: getCommandCwd(options),
     ...(options.env ? { env: options.env } : {}),
     ...(options.fetchImpl ? { fetchImpl: options.fetchImpl } : {}),
   });
+}
+
+function getCommandCwd(options: CliOptions) {
+  return options.cwd ?? options.env?.INIT_CWD ?? process.env.INIT_CWD ?? process.cwd();
 }
 
 function validateInitInput(apiUrl: string, collectionToken: string) {

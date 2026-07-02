@@ -5,7 +5,7 @@ Use this before an MVP handoff to verify that human notes and agent updates stay
 ## Prerequisites
 
 - `pnpm install`
-- A Postgres database reachable through `DATABASE_URL`
+- A Neon Postgres database reachable through `DATABASE_URL`
 - API env set in root `.env.local`, `apps/api/.env.local`, `apps/api/.env`, or the shell:
   - `DATABASE_URL=postgresql://...`
   - `AGENT_QA_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:5173`
@@ -32,6 +32,7 @@ Use this before an MVP handoff to verify that human notes and agent updates stay
    ```
 
 4. Open a local or deployed page you own, open the Agent QA side panel, create a collection, add one page note and one pinned note, then share it.
+   Use a fresh collection token for each separate QA pass.
 
 5. Initialize agent config from the shared token:
 

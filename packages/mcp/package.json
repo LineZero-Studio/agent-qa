@@ -5,6 +5,9 @@
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "agent-qa-mcp": "./dist/server.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -12,13 +15,15 @@
     }
   },
   "scripts": {
+    "agent-qa-mcp": "node dist/server.js",
     "build": "pnpm --filter @agent-qa/agent-client build && tsc -p tsconfig.json",
     "typecheck": "pnpm --filter @agent-qa/agent-client build && tsc -p tsconfig.json --noEmit",
-    "test": "pnpm --filter @agent-qa/agent-client build && vitest run --passWithNoTests"
+    "test": "pnpm --filter @agent-qa/agent-client build && tsc -p tsconfig.json && vitest run --passWithNoTests"
   },
   "dependencies": {
     "@agent-qa/agent-client": "workspace:*",
-    "@agent-qa/core": "workspace:*"
+    "@agent-qa/core": "workspace:*",
+    "@modelcontextprotocol/sdk": "^1.29.0"
   },
   "devDependencies": {
     "typescript": "^5.9.3",

@@ -37,6 +37,8 @@ pnpm dev:api
 pnpm dev:extension
 ```
 
+For the local developer-to-Codex workflow, see `docs/local-codex-quickstart.md`.
+
 Run the API locally:
 
 ```sh
@@ -67,6 +69,7 @@ pnpm --filter @agent-qa/cli agent-qa attempted note_id --body "Implemented."
 ## Docs
 
 - `docs/smoke-test.md`
+- `docs/local-codex-quickstart.md`
 - `docs/manual-qa-checklist.md`
 - `docs/deployment.md`
 - `docs/code-reuse-inventory.md`
